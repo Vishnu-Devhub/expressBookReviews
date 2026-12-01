@@ -87,4 +87,14 @@ const getAllBooks = async () => {
     const response = await axios.get(`${BASE_URL}/`);
     return response.data;
   };
+
+public_users.get('/async/books', async (req, res) => {
+    try {
+      const data = await getAllBooks();
+      return res.status(200).send(JSON.stringify(data, null, 4));
+    } catch (error) {
+      return res.status(500).json({ message: "Error fetching books", error: error.message });
+    }
+});
+
 module.exports.general = public_users;
