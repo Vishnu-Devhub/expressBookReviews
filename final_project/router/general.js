@@ -103,4 +103,9 @@ const getBookByISBN = async (isbn) => {
     return response.data;
   };
 
+  public_users.get('/async/isbn/:isbn', async (req, res) => {
+    const data = await getBookByISBN(req.params.isbn);
+    return res.status(200).send(JSON.stringify(data, null, 4));
+  });
+
 module.exports.general = public_users;
