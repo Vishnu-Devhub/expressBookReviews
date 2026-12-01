@@ -34,7 +34,7 @@ public_users.get('/author/:author',function (req, res) {
     let booksByAuthor = [];
     keys.forEach((key) => {
       if (books[key].author === author) {
-        booksByAuthor.push(books[key]);
+        booksByAuthor.push({ isbn: key, ...books[key] });
       }
     });
     return res.send(booksByAuthor);
