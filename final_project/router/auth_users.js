@@ -68,7 +68,10 @@ regd_users.delete("/auth/review/:isbn", (req, res) => {
     return res.status(404).json({ message: "No review by this user found for this book" });
   }
   delete books[isbn].reviews[username]; // Users can only delete their own review
-  return res.status(200).json({ message: `Review for the ISBN ${isbn} posted by the user ${username} deleted.` });
+  return res.status(200).json({
+    message: `Review for the ISBN ${isbn} posted by the user ${username} deleted.`,
+    reviews: books[isbn].reviews
+  });
 });
 
 module.exports.authenticated = regd_users;
