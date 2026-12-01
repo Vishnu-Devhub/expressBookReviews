@@ -37,7 +37,10 @@ public_users.get('/author/:author',function (req, res) {
         booksByAuthor.push({ isbn: key, ...books[key] });
       }
     });
-    return res.send(booksByAuthor);
+    if (booksByAuthor.length > 0) {
+        return res.status(200).send(JSON.stringify({ booksbyauthor: booksByAuthor }, null, 4));
+      }
+      return res.status(404).json({ message: "No books found for this author" });
   });
 
 // Get all books based on title
