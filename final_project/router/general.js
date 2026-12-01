@@ -81,4 +81,10 @@ public_users.get('/review/:isbn',function (req, res) {
       return res.status(200).send(JSON.stringify(books[isbn].reviews, null, 4));
   });
 
+
+// Task 10: Get the list of all books using async/await with Axios
+const getAllBooks = async () => {
+    const response = await axios.get(`${BASE_URL}/`);
+    return response.data;
+  };
 module.exports.general = public_users;
