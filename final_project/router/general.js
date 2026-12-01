@@ -16,6 +16,8 @@ public_users.post("/register", (req,res) => {
     if (!isValid(username)) {
         return res.status(404).json({ message: "User already exists!" });
       }
+
+    users.push({ username: username, password: password }); // Save the new user
     return res.status(200).json({ message: "User successfully registered. Now you can login" });
   });
 
