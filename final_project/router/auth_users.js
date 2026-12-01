@@ -42,6 +42,12 @@ regd_users.put("/auth/review/:isbn", (req, res) => {
   const review = req.query.review; // Review text comes from the URL query
   const username = req.session.authorization.username;
 
+  if (!books[isbn]) {
+    return res.status(404).json({ message: "Book not found" });
+  }
+  if (!review) {
+    return res.status(400).json({ message: "Review text is required" });
+  }
   // Adds a new review, or replaces this user's existing review
   books[isbn].reviews[username] = review;
   return res.status(200).json({
