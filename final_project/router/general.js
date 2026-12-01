@@ -112,4 +112,10 @@ const getBookByISBN = async (isbn) => {
       }
   });
 
+// Task 12: Get book details based on author using async/await with Axios
+const getBooksByAuthor = async (author) => {
+    const response = await axios.get(`${BASE_URL}/author/${encodeURIComponent(author)}`);
+    return response.data;
+  };
+
 module.exports.general = public_users;
