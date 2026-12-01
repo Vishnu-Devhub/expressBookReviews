@@ -6,7 +6,9 @@ const regd_users = express.Router();
 let users = [];
 
 const isValid = (username)=>{ //returns boolean
-//write code to check is the username is valid
+  // A username is valid if no one has registered it yet
+  let userswithsamename = users.filter((user) => user.username === username);
+  return userswithsamename.length === 0;
 }
 
 const authenticatedUser = (username,password)=>{ //returns boolean
