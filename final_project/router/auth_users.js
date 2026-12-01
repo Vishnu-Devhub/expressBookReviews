@@ -56,6 +56,15 @@ regd_users.put("/auth/review/:isbn", (req, res) => {
   });
 });
 
+// Delete a book review
+regd_users.delete("/auth/review/:isbn", (req, res) => {
+  const isbn = req.params.isbn;
+  const username = req.session.authorization.username;
+
+  delete books[isbn].reviews[username]; // Users can only delete their own review
+  return res.status(200).json({ message: `Review for the ISBN ${isbn} posted by the user ${username} deleted.` });
+});
+
 module.exports.authenticated = regd_users;
 module.exports.isValid = isValid;
 module.exports.users = users;
