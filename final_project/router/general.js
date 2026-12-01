@@ -118,4 +118,9 @@ const getBooksByAuthor = async (author) => {
     return response.data;
   };
 
+  public_users.get('/async/author/:author', async (req, res) => {
+    const data = await getBooksByAuthor(req.params.author);
+    return res.status(200).send(JSON.stringify(data, null, 4));
+  });
+
 module.exports.general = public_users;
