@@ -134,8 +134,12 @@ const getBooksByTitle = async (title) => {
   };
 
   public_users.get('/async/title/:title', async (req, res) => {
-    const data = await getBooksByTitle(req.params.title);
-    return res.status(200).send(JSON.stringify(data, null, 4));
+    try {
+        const data = await getBooksByTitle(req.params.title);
+        return res.status(200).send(JSON.stringify(data, null, 4));
+      } catch (error) {
+        return res.status(404).json({ message: "No books found with this title", error: error.message });
+      }
   });
 
 module.exports.general = public_users;
