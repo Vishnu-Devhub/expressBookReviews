@@ -53,7 +53,10 @@ public_users.get('/title/:title',function (req, res) {
         booksByTitle.push({ isbn: key, ...books[key] });
       }
     });
-    return res.send(booksByTitle);
+    if (booksByTitle.length > 0) {
+        return res.status(200).send(JSON.stringify({ booksbytitle: booksByTitle }, null, 4));
+      }
+      return res.status(404).json({ message: "No books found with this title" });
   });
 
 //  Get book review
