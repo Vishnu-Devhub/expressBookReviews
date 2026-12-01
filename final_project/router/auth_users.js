@@ -12,7 +12,9 @@ const isValid = (username)=>{ //returns boolean
 }
 
 const authenticatedUser = (username,password)=>{ //returns boolean
-//write code to check if username and password match the one we have in records.
+  // True if a registered user has this username and password
+  let validusers = users.filter((user) => user.username === username && user.password === password);
+  return validusers.length > 0;
 }
 
 //only registered users can login
