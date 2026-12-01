@@ -119,8 +119,12 @@ const getBooksByAuthor = async (author) => {
   };
 
   public_users.get('/async/author/:author', async (req, res) => {
-    const data = await getBooksByAuthor(req.params.author);
-    return res.status(200).send(JSON.stringify(data, null, 4));
+    try {
+        const data = await getBooksByAuthor(req.params.author);
+        return res.status(200).send(JSON.stringify(data, null, 4));
+      } catch (error) {
+        return res.status(404).json({ message: "No books found for this author", error: error.message });
+      }
   });
 
 module.exports.general = public_users;
