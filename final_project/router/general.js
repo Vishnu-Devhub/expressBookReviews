@@ -127,6 +127,15 @@ const getBooksByAuthor = async (author) => {
       }
   });
 
+// Task 13: Get book details based on title using async/await with Axios
+const getBooksByTitle = async (title) => {
+    const response = await axios.get(`${BASE_URL}/title/${encodeURIComponent(title)}`);
+    return response.data;
+  };
 
+  public_users.get('/async/title/:title', async (req, res) => {
+    const data = await getBooksByTitle(req.params.title);
+    return res.status(200).send(JSON.stringify(data, null, 4));
+  });
 
 module.exports.general = public_users;
