@@ -1,8 +1,10 @@
 const express = require('express');
+const axios = require('axios');
 let books = require("./booksdb.js");
 let isValid = require("./auth_users.js").isValid;
 let users = require("./auth_users.js").users;
 const public_users = express.Router();
+const BASE_URL = "http://localhost:5000"; // Our own server, called with Axios
 
 
 public_users.post("/register", (req,res) => {
