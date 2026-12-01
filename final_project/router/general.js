@@ -65,7 +65,7 @@ public_users.get('/review/:isbn',function (req, res) {
     if (!books[isbn]) {
         return res.status(404).json({ message: "Book not found" });
       }
-      return res.send(books[isbn].reviews);
+      return res.status(200).send(JSON.stringify(books[isbn].reviews, null, 4));
   });
 
 module.exports.general = public_users;
