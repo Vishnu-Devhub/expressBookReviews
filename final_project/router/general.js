@@ -50,7 +50,7 @@ public_users.get('/title/:title',function (req, res) {
     let booksByTitle = [];
     keys.forEach((key) => {
       if (books[key].title === title) {
-        booksByTitle.push(books[key]);
+        booksByTitle.push({ isbn: key, ...books[key] });
       }
     });
     return res.send(booksByTitle);
