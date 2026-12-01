@@ -24,8 +24,8 @@ public_users.get('/isbn/:isbn',function (req, res) {
   if (!books[isbn]) {
     return res.status(404).json({ message: "Book not found" });
   }
-  return res.send(books[isbn]);
- });
+  return res.status(200).send(JSON.stringify(books[isbn], null, 4));
+ });    
   
 // Get book details based on author
 public_users.get('/author/:author',function (req, res) {
