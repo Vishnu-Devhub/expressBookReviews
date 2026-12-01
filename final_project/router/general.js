@@ -97,4 +97,10 @@ public_users.get('/async/books', async (req, res) => {
     }
 });
 
+// Task 11: Get book details based on ISBN using async/await with Axios
+const getBookByISBN = async (isbn) => {
+    const response = await axios.get(`${BASE_URL}/isbn/${isbn}`);
+    return response.data;
+  };
+
 module.exports.general = public_users;
